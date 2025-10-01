@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+  <div class="card shadow border-0">
+    <div class="card-header d-flex justify-content-between align-items-center" style="background-color: #2e1c47; color: #FFFFFF;">
+      <h5 class="mb-0"><i class="bi bi-pencil-square me-2"></i> Cadastrar Rendimento</h5>
+    </div>
+    <div class="card-body mt-3">
+      <form method="POST">
+        {% csrf_token %}
+        {{ formset.management_form }}
+
+        <div id="form-container">
+          {% for form in formset %}
+            <div class="row form-row border rounded p-3 mb-3 g-3 align-items-end">
+              {{ form.id }}
+
+              <div class="col-md-2">
+                <label class="form-label small">Data</label>
+                {{ form.data_relatorio }}
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Rendimento</label>
+                {{ form.recebimento }}
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Despolpamento</label>
+                {{ form.despolpamento }}
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Envase</label>
+                {{ form.envase }}
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Expedição</label>
+                {{ form.expedicao }}
+              </div>
+
+              {% if formset.can_delete %}
+              <div class="col-auto">
+                <label class="form-label d-block">&nbsp;</label>
+                {{ form.DELETE }}
+                <button type="button" class="btn btn-outline-danger btn-sm remove-form ms-2">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Botão de adicionar -->
+        <button type="button" id="add-form" class="btn btn-outline-primary mb-3">
+          <i class="bi bi-plus-circle"></i> Adicionar Novo Rendimento
+        </button>
+
+        <!-- Botões de ação -->
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-check2-circle me-1"></i> Salvar
+          </button>
+          <a href="{% url 'rendimento-list' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Formulário vazio (template JS) -->
+<div id="empty-form" class="d-none">
+  <div class="row form-row border rounded p-3 mb-3 g-3 align-items-end">
+    {{ formset.empty_form.id }}
+
+    <div class="col-md-2">
+      <label class="form-label small">Data</label>
+      {{ formset.empty_form.data_relatorio }}
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label">Rendimento</label>
+      {{ formset.empty_form.recebimento }}
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label">Despolpamento</label>
+      {{ formset.empty_form.despolpamento }}
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label">Envase</label>
+      {{ formset.empty_form.envase }}
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label">Expedição</label>
+      {{ formset.empty_form.expedicao }}
+    </div>
+
+    {% if formset.can_delete %}
+    <div class="col-auto">
+      <label class="form-label d-block">&nbsp;</label>
+      {{ formset.empty_form.DELETE }}
+      <button type="button" class="btn btn-outline-danger btn-sm remove-form ms-2">
+        <i class="bi bi-trash"></i>
+      </button>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  let formIdx = {{ formset.total_form_count }};
+  const addBtn = document.getElementById("add-form");
+  const formContainer = document.getElementById("form-container");
+  const emptyFormEl = document.getElementById("empty-form").innerHTML;
+
+  // Adicionar novo formulário
+  addBtn.addEventListener("click", function() {
+    let newForm = emptyFormEl.replace(/__prefix__/g, formIdx);
+    formContainer.insertAdjacentHTML("beforeend", newForm);
+    formIdx++;
+    document.getElementById("id_form-TOTAL_FORMS").value = formIdx;
+    attachRemoveEvents();
+  });
+
+  // Remover formulário
+  function attachRemoveEvents() {
+    const removeBtns = document.querySelectorAll(".remove-form");
+    removeBtns.forEach(btn => {
+      btn.onclick = function() {
+        const formRow = btn.closest(".form-row");
+        const deleteInput = formRow.querySelector('input[type="checkbox"][name$="-DELETE"]');
+        if (deleteInput) {
+          deleteInput.checked = true;
+          formRow.style.display = "none";
+        } else {
+          formRow.remove();
+          formIdx--;
+          document.getElementById("id_form-TOTAL_FORMS").value = formIdx;
+        }
+      };
+    });
+  }
+
+  attachRemoveEvents();
+});
+</script>
+
+{% endblock %}

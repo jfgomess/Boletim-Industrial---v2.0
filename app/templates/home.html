@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container">
+    <h1 class="mb-5"><i class="bi bi-clipboard-data"></i> Boletim Industrial</h1>
+
+    <div class="card col-8 mb-5">
+      <div class="card-header" style="background-color: #2e1c47; color: #FFFFFF;">
+        <h5>Gerar Relatórios</h5>
+      </div>
+      <div class="card-body">
+        <form class="row g-3 mb-5 mt-5" method="get" action="{% url 'gerar_relatorio' %}">
+          <div class="col-auto">
+            <label for="dataPesquisa" class="col-form-label">Gerar Relatório do dia</label>
+          </div>
+          <div class="col-auto">
+            <input type="date" class="form-control" id="dataPesquisa" name="data">
+          </div>
+          <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Gerar Relátorio</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Campo de pesquisa por data -->
+    <div class="card col-8">
+  <div class="card-header" style="background-color: #2e1c47; color: #FFFFFF;">
+    <h5>Lista de Relatórios</h5>
+  </div>
+  <div class="card-body">
+    <!-- Form de filtro por data -->
+    <form class="row g-3 mb-5" method="get">
+      <div class="col-auto">
+        <label for="dataPesquisa" class="col-form-label">Pesquisar por Data:</label>
+      </div>
+      <div class="col-auto">
+        <input type="date" class="form-control" id="dataPesquisa" name="data" value="{{ request.GET.data_relatorio }}">
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Limpar</a>
+      </div>
+    </form>
+
+    <!-- Tabela de relatórios -->
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered" id="tabelaRelatorios">
+        <thead>
+          <tr>
+            <th style="background-color: #2e1c47; color: #FFFFFF;">ID</th>
+            <th style="background-color: #2e1c47; color: #FFFFFF;">Data</th>
+            <th style="background-color: #2e1c47; color: #FFFFFF;">Download</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for relatorio in relatorios %}
+          <tr>
+            <td>{{ relatorio.id }}</td>
+            <td>{{ relatorio.data_relatorio }}</td>
+            <td>
+              <a href="{{ relatorio.arquivo.url }}" class="btn btn-sm btn-primary" download>
+                <i class="bi bi-download"></i>
+              </a>
+              <a href="{% url 'deletar_relatorio' relatorio.id %}" 
+                class="btn btn-sm btn-danger"
+                onclick="return confirm('Tem certeza que deseja apagar este relatório?');">
+                <i class="bi bi-trash"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="3">Nenhum relatório encontrado.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+  </div>
+
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const inputData = document.getElementById("dataPesquisa");
+  const btnBuscar = document.getElementById("btnBuscar");
+  const btnReset = document.getElementById("btnReset");
+  const tabela = document.getElementById("tabelaRelatorios").getElementsByTagName("tbody")[0];
+
+  btnBuscar.addEventListener("click", function () {
+    const filtro = inputData.value; // formato YYYY-MM-DD
+    const linhas = tabela.getElementsByTagName("tr");
+
+    for (let i = 0; i < linhas.length; i++) {
+      const celulaData = linhas[i].getElementsByTagName("td")[1]; // coluna 2 = Data
+      if (celulaData) {
+        const valor = celulaData.textContent.trim();
+        if (filtro === "" || valor === filtro) {
+          linhas[i].style.display = "";
+        } else {
+          linhas[i].style.display = "none";
+        }
+      }
+    }
+  });
+
+  btnReset.addEventListener("click", function () {
+    inputData.value = "";
+    const linhas = tabela.getElementsByTagName("tr");
+    for (let i = 0; i < linhas.length; i++) {
+      linhas[i].style.display = "";
+    }
+  });
+});
+</script>
+
+{% endblock %}

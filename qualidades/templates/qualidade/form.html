@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+  <div class="card shadow border-0">
+    <div class="card-header d-flex justify-content-between align-items-center text-white" style="background-color: #2e1c47; color: #FFFFFF;">
+      <h5 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Cadastrar Qualidade</h5>
+    </div>
+    <div class="card-body">
+      <form method="POST">
+        {% csrf_token %}
+        {{ formset.management_form }}
+
+        <div id="form-container">
+          {% for form in formset %}
+          <div class="card mb-3 border">
+            <div class="card-body">
+              {{ form.id }}
+
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <label class="form-label small">Data</label>
+                  {{ form.data_relatorio }}
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small">Produto</label>
+                  {{ form.produto }}
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small">E. coli</label>
+                  {{ form.ecoli }}
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small">Bolor e Levedura</label>
+                  {{ form.bolor_levedura }}
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small">Staphylococcus</label>
+                  {{ form.staphy }}
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small">Enterobactérias</label>
+                  {{ form.enterobacteria }}
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small">Sólidos (%)</label>
+                  {{ form.solido }}
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small">pH</label>
+                  {{ form.ph }}
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small">Acidez (%)</label>
+                  {{ form.acidez }}
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small">Borra (%)</label>
+                  {{ form.borra }}
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small">Brix (°Bx)</label>
+                  {{ form.brix }}
+                </div>
+                <div class="col-md-2 d-flex align-items-center">
+                  <div class="form-check mt-4">
+                    {{ form.pasteurizado }}
+                    <label class="form-check-label">Pasteurizado</label>
+                  </div>
+                </div>
+                {% if formset.can_delete %}
+                <div class="col-md-2 d-flex align-items-end">
+                  {{ form.DELETE }}
+                  <button type="button" class="btn btn-outline-danger btn-sm remove-form ms-2">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Botão para adicionar -->
+        <div class="mb-3">
+          <button type="button" id="add-form" class="btn btn-outline-primary">
+            <i class="bi bi-plus-circle"></i> Adicionar Novo Registro
+          </button>
+        </div>
+
+        <!-- Ações finais -->
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-check2-circle me-1"></i>Salvar
+          </button>
+          <a href="{% url 'qualidade-list' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Empty form oculto -->
+<div id="empty-form" class="d-none">
+  <div class="card mb-3 border">
+    <div class="card-body">
+      {{ formset.empty_form.id }}
+
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label small">Data</label>
+          {{ formset.empty_form.data_relatorio }}
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">Produto</label>
+          {{ formset.empty_form.produto }}
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">E. coli</label>
+          {{ formset.empty_form.ecoli }}
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">Bolor e Levedura</label>
+          {{ formset.empty_form.bolor_levedura }}
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">Staphylococcus</label>
+          {{ formset.empty_form.staphy }}
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">Enterobactérias</label>
+          {{ formset.empty_form.enterobacteria }}
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small">Sólidos (%)</label>
+          {{ formset.empty_form.solido }}
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small">pH</label>
+          {{ formset.empty_form.ph }}
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small">Acidez (%)</label>
+          {{ formset.empty_form.acidez }}
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small">Borra (%)</label>
+          {{ formset.empty_form.borra }}
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small">Brix (°Bx)</label>
+          {{ formset.empty_form.brix }}
+        </div>
+        <div class="col-md-2 d-flex align-items-center">
+          <div class="form-check mt-4">
+            {{ formset.empty_form.pasteurizado }}
+            <label class="form-check-label">Pasteurizado</label>
+          </div>
+        </div>
+        {% if formset.can_delete %}
+        <div class="col-md-2 d-flex align-items-end">
+          {{ formset.empty_form.DELETE }}
+          <button type="button" class="btn btn-outline-danger btn-sm remove-form ms-2">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  let formIdx = {{ formset.total_form_count }};
+  const addBtn = document.getElementById("add-form");
+  const formContainer = document.getElementById("form-container");
+  const emptyFormEl = document.getElementById("empty-form").innerHTML;
+
+  // Adicionar novo formulário
+  addBtn.addEventListener("click", function() {
+    let newForm = emptyFormEl.replace(/__prefix__/g, formIdx);
+    formContainer.insertAdjacentHTML("beforeend", newForm);
+    formIdx++;
+    document.getElementById("id_form-TOTAL_FORMS").value = formIdx;
+    attachRemoveEvents();
+  });
+
+  // Função para remover formulário
+  function attachRemoveEvents() {
+    const removeBtns = document.querySelectorAll(".remove-form");
+    removeBtns.forEach(btn => {
+      btn.onclick = function() {
+        const formRow = btn.closest(".card");
+        const deleteInput = formRow.querySelector('input[type="checkbox"][name$="-DELETE"]');
+        if (deleteInput) {
+          deleteInput.checked = true;
+          formRow.style.display = "none";
+        } else {
+          formRow.remove();
+          formIdx--;
+          document.getElementById("id_form-TOTAL_FORMS").value = formIdx;
+        }
+      };
+    });
+  }
+
+  attachRemoveEvents();
+});
+</script>
+
+{% endblock %}

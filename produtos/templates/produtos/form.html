@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow border-0">
+    <div class="card-header d-flex justify-content-between align-items-center" style="background-color: #2e1c47; color: #FFFFFF;">
+      <h5 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Entrada de Frutos</h5>
+    </div>
+    <form method="POST" class="p-3">
+      {% csrf_token %}
+
+      <!-- Produções -->
+      <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-light">
+          <strong>Data</strong>
+        </div>
+        <div class="card-body row g-3">
+          <div class="col-md-4">
+              <label class="form-label">{{ form.data_relatorio.label }}</label>
+            {{ form.data_relatorio }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Custo -->
+      <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-light">
+          <strong>Custo Médio</strong>
+        </div>
+        <div class="card-body row g-3">
+          <div class="col-md-4">
+            <label class="form-label">{{ form.preco_medio.label }}</label>
+            {{ form.preco_medio }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ form.ggf.label }}</label>
+            {{ form.ggf }}
+          </div>
+        </div>
+      </div>
+      
+
+      <!-- Frutos -->
+      <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-light">
+          <strong>Entrada de Fruto</strong>
+        </div>
+        <div class="card-body row g-3">
+          <div class="col-md-4">
+            <label class="form-label">{{ form.fruto_lzeppone.label }}</label>
+            {{ form.fruto_lzeppone }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ form.fruto_belofruto.label }}</label>
+            {{ form.fruto_belofruto }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ form.fruto_amapa.label }}</label>
+            {{ form.fruto_amapa }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ form.fruto_tapajos.label }}</label>
+            {{ form.fruto_tapajos }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ form.fruto_organico.label }}</label>
+            {{ form.fruto_organico }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ form.fruto_convencional.label }}</label>
+            {{ form.fruto_convencional }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Totais -->
+      <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-light">
+          <strong>Dados de Processamento</strong>
+        </div>
+        <div class="card-body row g-3">
+          <div class="col-md-4">
+            <label class="form-label">{{ form.total_frutoprocessado.label }}</label>
+            {{ form.total_frutoprocessado }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ form.total_frutopolpa.label }}</label>
+            {{ form.total_frutopolpa }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ form.total_frutomix.label }}</label>
+            {{ form.total_frutomix }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Tempos -->
+      <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-light">
+          <strong>Aproveitamento do Tempo</strong>
+        </div>
+        <div class="card-body row g-3">
+          <div class="col-md-4">
+            <label class="form-label">{{ form.efetiva_processamento.label }}</label>
+            {{ form.efetiva_processamento }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ form.perdidas_processamento.label }}</label>
+            {{ form.perdidas_processamento }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ form.aprov_tempo_industrial.label }}</label>
+            {{ form.aprov_tempo_industrial }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ form.aprov_tempo_geral.label }}</label>
+            {{ form.aprov_tempo_geral }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Faltas -->
+      <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-light">
+          <strong>Tempo perdido por Setor</strong>
+        </div>
+        <div class="card-body row g-3">
+          <div class="col-md-3">
+            <label class="form-label">{{ form.falta_fruto.label }}</label>
+            {{ form.falta_fruto }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">{{ form.falta_fruto_recebimento.label }}</label>
+            {{ form.falta_fruto_recebimento }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">{{ form.falta_fruto_envase.label }}</label>
+            {{ form.falta_fruto_envase }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">{{ form.falta_fruto_expedicao.label }}</label>
+            {{ form.falta_fruto_expedicao }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Caroços -->
+      <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-light">
+          <strong>Saída e Compra de SubProduto</strong>
+        </div>
+        <div class="card-body row g-3">
+          <div class="col-md-6">
+            <label class="form-label">{{ form.caroco_molhado.label }}</label>
+            {{ form.caroco_molhado }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">{{ form.caroco_seco.label }}</label>
+            {{ form.caroco_seco }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Horários -->
+      <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-light">
+          <strong>Dados de Produção</strong>
+        </div>
+        <div class="card-body row g-3">
+          <div class="col-md-4">
+            <label class="form-label">{{ form.hora_saida.label }}</label>
+            {{ form.hora_saida }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ form.hora_chegada.label }}</label>
+            {{ form.hora_chegada }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ form.hora_inicio_producao.label }}</label>
+            {{ form.hora_inicio_producao }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Perdas -->
+      <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-light">
+          <strong>Perdas</strong>
+        </div>
+        <div class="card-body row g-3">
+          <div class="col-md-3">
+            <label class="form-label">{{ form.perda_recebimento.label }}</label>
+            {{ form.perda_recebimento }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">{{ form.perda_despolpamento.label }}</label>
+            {{ form.perda_despolpamento }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">{{ form.perda_ensave.label }}</label>
+            {{ form.perda_ensave }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">{{ form.perda_expedicao.label }}</label>
+            {{ form.perda_expedicao }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Botões -->
+      <div class="d-flex justify-content-end gap-2">
+        <button type="submit" class="btn btn-success">
+          <i class="bi bi-check2-circle me-1"></i>Salvar
+        </button>
+        <a href="{% url 'produtos-list' %}" class="btn btn-secondary">
+          <i class="bi bi-x-circle me-1"></i>Cancelar
+        </a>
+      </div>
+
+    </form>
+    {% if form.errors %}
+    <div class="alert alert-danger">
+      <ul>
+        {% for field, errors in form.errors.items %}
+          <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  </div>
+</div>
+{% endblock %}

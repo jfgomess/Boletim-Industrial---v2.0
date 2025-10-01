@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+  <h1>Detalhes de Entrada de Fruto</h1>
+  <p>Visualização completa dos produtos do dia selecionado</p>
+
+  {% if produtos %}
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-3">
+    {% for produto in produtos %}
+      <div class="col">
+        <div class="card shadow-sm h-100">
+          <!-- Cabeçalho do card -->
+          <div class="card-header text-white d-flex justify-content-between align-items-center" style="background-color: #2e1c47; border: none;">
+            <span><i class="bi bi-box-seam me-2"></i> Relatório </span>
+            <button class="btn btn-sm btn-light" type="button" data-bs-toggle="collapse" 
+                    data-bs-target="#detalhes{{ forloop.counter }}" aria-expanded="false">
+              Detalhes
+            </button>
+          </div>
+
+          <!-- Corpo resumido -->
+          <div class="card-body">
+            <ul class="list-group list-group-flush mb-2">
+              <li class="list-group-item"><strong>Entrada de Fruto Total (KG):</strong> {{ produto.total_fruto }}</li>
+              <li class="list-group-item"><strong>Porc. Fruto Orgânico (%):</strong> {{ produto.porcentagem_fruto_organico }}</li>
+              <li class="list-group-item"><strong>Porc. Fruto Convencional (KG):</strong> {{ produto.porcentagem_fruto_convencional }}</li>
+            </ul>
+
+            <!-- Detalhes colapsáveis -->
+            <div class="collapse mt-2" id="detalhes{{ forloop.counter }}">
+              <h6>Custo Médio</h6>
+              <div class="row g-2 mb-2">
+                <div class="col-6"><strong>Preço Médio da Lata (R$):</strong> {{ produto.preco_medio }}</div>
+                <div class="col-6"><strong>Índice Diário (R$)</strong> {{ produto.ggf }}</div>
+              </div>
+
+              <h6>Frutos</h6>
+              <div class="row g-2 mb-2">
+                <div class="col-6"><strong>Lzeppone:</strong> {{ produto.fruto_lzeppone }}</div>
+                <div class="col-6"><strong>Belo Fruto:</strong> {{ produto.fruto_belofruto }}</div>
+                <div class="col-6"><strong>Amapá:</strong> {{ produto.fruto_amapa }}</div>
+                <div class="col-6"><strong>Tapajós:</strong> {{ produto.fruto_tapajos }}</div>
+                <div class="col-6"><strong>Orgânico:</strong> {{ produto.fruto_organico }}</div>
+                <div class="col-6"><strong>Convencional:</strong> {{ produto.fruto_convencional }}</div>
+              </div>
+
+              <h6>Totais</h6>
+              <div class="row g-2 mb-2">
+                <div class="col-4"><strong>Processado:</strong> {{ produto.total_frutoprocessado }}</div>
+                <div class="col-4"><strong>Polpa:</strong> {{ produto.total_frutopolpa }}</div>
+                <div class="col-4"><strong>Mix:</strong> {{ produto.total_frutomix }}</div>
+              </div>
+
+              <h6>Horários e Tempos</h6>
+              <div class="row g-2 mb-2">
+                <div class="col-4"><strong>Hora Saída:</strong> {{ produto.hora_saida }}</div>
+                <div class="col-4"><strong>Hora Chegada:</strong> {{ produto.hora_chegada }}</div>
+                <div class="col-4"><strong>Início Produção:</strong> {{ produto.hora_inicio_producao }}</div>
+              </div>
+
+              <h6>Perdas e Faltas</h6>
+              <div class="row g-2 mb-2">
+                <div class="col-3"><strong>Recebimento:</strong> {{ produto.perda_recebimento }}</div>
+                <div class="col-3"><strong>Despolpamento:</strong> {{ produto.perda_despolpamento }}</div>
+                <div class="col-3"><strong>Envase:</strong> {{ produto.perda_ensave }}</div>
+                <div class="col-3"><strong>Expedição:</strong> {{ produto.perda_expedicao }}</div>
+              </div>
+
+              <h6>SubProdutos</h6>
+              <div class="row g-2 mb-2">
+                <div class="col-6"><strong>Caroço Molhado:</strong> {{ produto.caroco_molhado }}</div>
+                <div class="col-6"><strong>Caroço Seco:</strong> {{ produto.caroco_seco }}</div>
+              </div>
+            </div>
+
+            <!-- Botões -->
+            <div class="mt-2 d-flex gap-2">
+              <a href="{% url 'produtos-update' produto.pk %}" class="btn btn-sm btn-primary">
+                <i class="bi bi-pencil"></i> Editar
+              </a>
+              <a href="#" 
+              class="btn btn-sm btn-danger" 
+              data-bs-toggle="modal" 
+              data-bs-target="#confirmarExclusaoModal"
+              data-nome="{{ produto.produto.produto }}"
+              data-url="{% url 'produtos-delete' produto.pk %}">
+              <i class="bi bi-trash"></i> Deletar
+            </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Paginação -->
+  <div class="d-flex justify-content-center mt-5">
+  <nav aria-label="Navegação de páginas">
+    <ul class="pagination">
+      {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page=1{% if request.GET.data %}&data={{ request.GET.data }}{% endif %}">« Primeira</a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.data %}&data={{ request.GET.data }}{% endif %}">‹ Anterior</a>
+        </li>
+      {% endif %}
+
+      <li class="page-item active">
+        <span class="page-link">
+          Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+        </span>
+      </li>
+
+      {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.data %}&data={{ request.GET.data }}{% endif %}">Próxima ›</a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.data %}&data={{ request.GET.data }}{% endif %}">Última »</a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+</div>
+
+  {% else %}
+    <p>Nenhum produto cadastrado para este dia.</p>
+  {% endif %}
+
+
+  <div class="mt-4">
+    <a href="{% url 'produtos-list' %}" class="btn btn-secondary">
+      <i class="bi bi-arrow-left"></i> Voltar
+    </a>
+  </div>
+
+  <!-- Modal de confirmação de exclusão -->
+<div class="modal fade" id="confirmarExclusaoModal" tabindex="-1" aria-labelledby="confirmarExclusaoLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="post" id="formExcluir">
+        {% csrf_token %}
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title" id="confirmarExclusaoLabel">Confirmar Exclusão</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          Tem certeza que deseja excluir <strong id="nomeRelatorio"></strong>?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-danger">Excluir</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Script para passar dados para o modal -->
+<script>
+  const excluirModal = document.getElementById('confirmarExclusaoModal');
+  excluirModal.addEventListener('show.bs.modal', event => {
+    const button = event.relatedTarget;
+    const nome = button.getAttribute('data-nome');
+    const url = button.getAttribute('data-url');
+    const modalBody = excluirModal.querySelector('#nomeRelatorio');
+    modalBody.textContent = nome;
+    const form = excluirModal.querySelector('#formExcluir');
+    form.action = url;
+  });
+</script>
+{% endblock %}

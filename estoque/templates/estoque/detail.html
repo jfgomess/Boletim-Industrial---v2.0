@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Detalhes do Estoque</h1>
+<p>Visualização completa dos dados de Estoque cadastrados neste dia</p>
+<br>
+
+{% if estoques %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  {% for estoque in estoques %}
+    <div class="col">
+      <div class="card shadow-sm h-100">
+        <div class="card-header text-white" style="background-color: #2e1c47; border: none;">
+          <h5 class="mb-0">
+            <i class="bi bi-clipboard-data"></i> Estoque - {{ estoque.produto.produto }}
+          </h5>
+        </div>
+        <div class="card-body d-flex flex-column">
+          <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item">
+                <strong><i class="bi bi-box-seam-fill"></i> Produto: </strong> {{ estoque.produto.produto }}
+            </li>
+            <li class="list-group-item">
+              <strong><i class="bi bi-caret-right"></i> Estoque:</strong> {{ estoque.valor_estoque }}
+            </li>
+          </ul>
+          <div class="mt-auto d-flex gap-2">
+            <a href="{% url 'estoque-update' estoque.pk %}" class="btn btn-sm btn-primary">
+              <i class="bi bi-pencil"></i> Editar
+            </a>
+            <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#confirmarExclusaoModal"
+                    data-id="{{ estoque.pk }}" data-nome="{{ estoque.placa }}"
+                    data-url="{% url 'estoque-delete' estoque.pk %}">
+              <i class="bi bi-trash"></i> Excluir
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- Paginação -->
+<div class="d-flex justify-content-center mt-4">
+  <nav aria-label="Navegação de páginas">
+    <ul class="pagination">
+      {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page=1{% if request.GET.data %}&data={{ request.GET.data }}{% endif %}">« Primeira</a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.data %}&data={{ request.GET.data }}{% endif %}">‹ Anterior</a>
+        </li>
+      {% endif %}
+
+      <li class="page-item active">
+        <span class="page-link">
+          Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+        </span>
+      </li>
+
+      {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.data %}&data={{ request.GET.data }}{% endif %}">Próxima ›</a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.data %}&data={{ request.GET.data }}{% endif %}">Última »</a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+</div>
+
+{% else %}
+<p>Nenhum caminhão cadastrado para este dia.</p>
+{% endif %}
+
+<div class="mt-4">
+  <a href="{% url 'estoque-list' %}" class="btn btn-secondary">
+    <i class="bi bi-arrow-left"></i> Voltar
+  </a>
+</div>
+
+<!-- Modal de confirmação de exclusão -->
+<div class="modal fade" id="confirmarExclusaoModal" tabindex="-1" aria-labelledby="confirmarExclusaoLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="post" id="formExcluir">
+        {% csrf_token %}
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title" id="confirmarExclusaoLabel">Confirmar Exclusão</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          Tem certeza que deseja excluir o Produto <strong id="nomeRelatorio"></strong>?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-danger">Excluir</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Script para passar dados para o modal -->
+<script>
+  const excluirModal = document.getElementById('confirmarExclusaoModal');
+  excluirModal.addEventListener('show.bs.modal', event => {
+    const button = event.relatedTarget;
+    const nome = button.getAttribute('data-nome');
+    const url = button.getAttribute('data-url');
+    const modalBody = excluirModal.querySelector('#nomeRelatorio');
+    modalBody.textContent = nome;
+    const form = excluirModal.querySelector('#formExcluir');
+    form.action = url;
+  });
+</script>
+
+{% endblock %}
